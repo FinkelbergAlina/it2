@@ -1,0 +1,9 @@
+This directory should contain the portfolio images.
+Please add the following images:
+- heroimage.png
+- photo.png
+- substrate.png
+- image.png
+- figma.png, vc.png, ps.png, ai.png (tool icons)
+- tihopod.png, capsly.jpg, handy.jpg, lexware.jpg, wearly.jpg (project covers)
+- And numbered images (6.jpg - 37.jpg) for project details

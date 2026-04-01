@@ -1,0 +1,859 @@
+/* ============================================
+   Project Detail Page Styles
+   ============================================ */
+
+/* ============================================
+   Override main-content for full-top hero
+   ============================================ */
+.page-wrapper-project .main-content {
+  padding-top: 0;
+}
+
+/* ============================================
+   Project Hero - Подложка от края до края
+   Закругление только нижних углов
+   Единый цвет (не под цвет проекта)
+   z-index выше чем у изображения
+   ============================================ */
+.project-hero {
+  padding-top: 160px;
+  padding-bottom: var(--section-padding-y);
+  /* Закругление только нижних углов */
+  border-radius: 0 0 var(--radius-section) var(--radius-section);
+  width: 100%;
+  /* z-index выше изображения чтобы подложка была сверху */
+  position: relative;
+  z-index: 10;
+  /* Единый тёмный цвет для всех проектов */
+  background: var(--color-dark) !important;
+}
+
+.project-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1744px;
+  margin: 0 auto;
+}
+
+.project-title {
+  font-size: 96px;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1;
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.project-subtitle {
+  font-size: var(--font-size-body);
+  font-weight: 300;
+  color: var(--color-text-dark);
+  max-width: 600px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 0.2s forwards;
+}
+
+/* ============================================
+   Project Main Image - Под подложками
+   Изображение находится ПОД всеми подложками
+   ============================================ */
+.project-main-image {
+  position: relative;
+  width: 100%;
+  margin-top: -80px;
+  margin-bottom: -80px;
+  /* z-index ниже подложек чтобы изображение было под ними */
+  z-index: 1;
+}
+
+.project-main-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-main-image .image-placeholder {
+  width: 100%;
+  height: 800px;
+  background: linear-gradient(135deg, #E0E0E0 0%, #F5F5F5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #9E9E9E;
+  font-size: var(--font-size-body);
+  gap: 8px;
+}
+
+/* ============================================
+   Project Info Section - Подложка с единым цветом
+   z-index выше изображения
+   ============================================ */
+.project-info {
+  position: relative;
+  /* z-index выше изображения */
+  z-index: 10;
+  padding: var(--section-padding-y) var(--container-padding);
+  /* Единый тёмный цвет для всех проектов */
+  background: var(--color-dark);
+  /* Закругление всех углов */
+  border-radius: var(--radius-section);
+  width: 100%;
+}
+
+.project-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  max-width: 1744px;
+  margin: 0 auto;
+}
+
+.info-column h3 {
+  font-size: var(--font-size-h3);
+  font-weight: 400;
+  color: #FFFFFF;
+  margin-bottom: 24px;
+}
+
+.info-column  {
+  margin: 0 auto;
+}
+
+.info-item {
+  margin-bottom: 16px;
+}
+
+.info-row {
+  display: flex;
+  gap: 72px;          /* расстояние между блоками */
+  align-items: flex-start;
+  flex-wrap: wrap;    /* чтобы на маленьком экране переносились */
+}
+
+
+
+.info-label {
+  display: block;
+  font-size: var(--font-size-body);
+  font-weight: 300;
+  color: var(--color-text-dark);
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  color: #FFFFFF;
+}
+
+.info-value a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.info-value a:hover {
+  text-decoration: none;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-list-item {
+  font-size: var(--font-size-body);
+  font-weight: 300;
+  color: var(--color-text-dark);
+}
+
+.info-column .info-list-item:first-of-type {
+  color: var(--color-text-dark);
+}
+
+/* ============================================
+   Project Content Sections
+   Изображения "прилипают" к правому краю
+   ============================================ */
+.project-section {
+  /* Убираем правый padding чтобы изображение было до края */
+  padding: var(--section-gap) 0 var(--section-gap) var(--container-padding);
+  max-width: none;
+  margin: 0;
+}
+
+.project-section-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.project-section-text {
+  flex: 0 0 35%;
+  max-width: 700px;
+  padding-top: 0; /* Align to top of image */
+}
+
+.project-section-title {
+  font-size: var(--font-size-h3);
+  font-weight: 400;
+  color: var(--color-heading-light);
+  margin-bottom: 48px;
+}
+
+.project-section-description {
+  font-size: var(--font-size-body);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-text-light);
+}
+
+/* ============================================
+   Project Section Image - Прилипает к правому краю
+   ============================================ */
+.project-section-image {
+  flex: 0 0 55%;
+  /* Изображение прилипает к правому краю */
+  margin-right: 0;
+}
+
+.project-section-image img {
+  width: 100%;
+  height: 1080px;
+  object-fit: cover;
+  /* Закругление только левых углов (правые до края) */
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.project-section-image .image-placeholder {
+  width: 100%;
+  height: 1080px;
+  background: linear-gradient(135deg, #E0E0E0 0%, #F5F5F5 100%);
+  /* Закругление только левых углов */
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #9E9E9E;
+  font-size: var(--font-size-small);
+  gap: 8px;
+}
+
+/* ============================================
+   Double Image Section - Последние 2 фото
+   Расстояние между изображениями 24px по центру
+   ============================================ */
+.project-section-double {
+  width: 100%;
+  margin: var(--section-gap) 0;
+  /* Padding для центрирования */
+  padding: 0 var(--container-padding);
+}
+
+.double-image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Расстояние 24px между фотографиями */
+  gap: 24px;
+  max-height: 1980px;
+  margin: 0 auto;
+}
+
+.double-image-grid img {
+  width: 100%;
+  height: 800px;
+  object-fit: cover;
+  /* Закругление углов */
+  border-radius: var(--radius-md);
+}
+
+.double-image-grid .image-placeholder {
+  width: 100%;
+  height: 800px;
+  background: linear-gradient(135deg, #E0E0E0 0%, #F5F5F5 100%);
+  /* Закругление углов */
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #9E9E9E;
+  font-size: var(--font-size-small);
+  gap: 8px;
+}
+
+/* ============================================
+   Related Projects Section
+   Навигация между проектами
+   ============================================ */
+.related-projects {
+  padding: var(--section-padding-y) var(--container-padding);
+  background: var(--color-bg);
+  margin-top: var(--section-gap);
+}
+
+.related-projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+  max-width: 1744px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.related-projects-title {
+  font-size: var(--font-size-h1);
+  font-weight: 400;
+  color: var(--color-heading-light);
+}
+
+.related-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+  max-width: 1744px;
+  margin: 0 auto;
+}
+
+.related-card {
+  position: relative;
+}
+
+/* ============================================
+   Related Card Label - Кнопки и подписи
+   Левая карточка: кнопка слева, точка, текст
+   Правая карточка: текст, точка, кнопка справа
+   ============================================ */
+.related-card-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  height: 48px;
+}
+
+/* Точка-индикатор */
+.related-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.related-dot.next {
+  background: #00BFA5;
+}
+
+/* Текст подписи */
+.related-label-text {
+  font-size: var(--font-size-body);
+  font-weight: 300;
+  color: var(--color-text-light);
+}
+
+/* Левая карточка (Предыдущий): кнопка - точка - текст */
+.related-card:first-child .related-card-label {
+  justify-content: flex-start;
+}
+
+.related-card:first-child .related-card-label .btn-nav {
+  order: 1;
+}
+
+.related-card:first-child .related-card-label .related-dot {
+  order: 2;
+}
+
+.related-card:first-child .related-card-label .related-label-text {
+  order: 3;
+}
+
+/* Правая карточка (Следующий): текст - точка - кнопка */
+.related-card:last-child .related-card-label {
+  justify-content: flex-end;
+}
+
+.related-card:last-child .related-card-label .related-label-text {
+  order: 1;
+}
+
+.related-card:last-child .related-card-label .related-dot {
+  order: 2;
+}
+
+.related-card:last-child .related-card-label .btn-nav {
+  order: 3;
+}
+
+/* ============================================
+   Mini Project Card - Карточки переключения проектов
+   Плавная анимация при наведении
+   box-shadow только на изображении, не на всей карточке
+   — чтобы не было белой подложки под текстом
+   ============================================ */
+.mini-project-card {
+  border-radius: var(--radius-md);
+  overflow: visible;
+  /* Только transform, без box-shadow на карточке целиком */
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: transparent;
+}
+
+/* Hover анимация — только подъём карточки, без тени на всей карточке */
+.mini-project-card:hover {
+  transform: scale(1.03) translateY(-8px);
+}
+
+/* Тень и анимация только на изображении */
+.mini-project-card .mini-project-card-image {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s ease;
+}
+
+.mini-project-card:hover .mini-project-card-image {
+  transform: scale(1.02);
+  /* Тень только на картинке, не захватывает текст */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.mini-project-card-link {
+  display: block;
+  text-decoration: none;
+}
+
+.mini-project-card-image {
+  position: relative;
+  height: 596px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mini-project-card-info {
+  padding: 20px 0;
+}
+
+.mini-project-card-title {
+  font-size: var(--font-size-body-lg);
+  font-weight: 400;
+  color: var(--color-heading-light);
+  margin-bottom: 4px;
+  transition: color var(--transition-normal);
+}
+
+.mini-project-card:hover .mini-project-card-title {
+  color: var(--color-accent);
+}
+
+.mini-project-card-description {
+  font-size: var(--font-size-small);
+  font-weight: 300;
+  color: var(--color-text-light);
+  transition: color var(--transition-normal);
+}
+
+.mini-project-card:hover .mini-project-card-description {
+  color: var(--color-accent);
+}
+
+/* ============================================
+   Project Detail Responsive
+   Адаптив для всех размеров экранов
+   ============================================ */
+
+/* ---------- Большие экраны (до 1440px) ---------- */
+@media (max-width: 1440px) {
+  .project-title {
+    font-size: 80px;
+  }
+  
+  .project-section-image img,
+  .project-section-image .image-placeholder {
+    height: 900px;
+  }
+  
+  .double-image-grid img,
+  .double-image-grid .image-placeholder {
+    height: 700px;
+  }
+  
+  .mini-project-card-image {
+    height: 500px;
+  }
+}
+
+/* ---------- Средние экраны (до 1200px) ---------- */
+@media (max-width: 1200px) {
+  .project-title {
+    font-size: 64px;
+  }
+  
+  /* На средних экранах секции с полным padding */
+  .project-section {
+    padding: var(--section-gap) var(--container-padding);
+  }
+  
+  .project-section-content {
+    flex-direction: column;
+    gap: 48px;
+  }
+  
+  .project-section-text,
+  .project-section-image {
+    flex: none;
+    max-width: 100%;
+  }
+  
+  .project-section-text {
+    max-width: 600px;
+  }
+  
+  /* На средних экранах изображения с закруглением всех углов */
+  .project-section-image img,
+  .project-section-image .image-placeholder {
+    height: 600px;
+    border-radius: var(--radius-md);
+  }
+  
+  .project-info-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  
+  .double-image-grid img,
+  .double-image-grid .image-placeholder {
+    height: 500px;
+  }
+  
+  .mini-project-card-image {
+    height: 400px;
+  }
+  
+  .project-main-image {
+    margin-top: -60px;
+    margin-bottom: -60px;
+  }
+}
+
+/* ---------- Планшеты (до 1024px) ---------- */
+@media (max-width: 1024px) {
+  .project-hero {
+    padding-top: 140px;
+  }
+  
+  .project-title {
+    font-size: 52px;
+    margin-bottom: 12px;
+  }
+  
+  .project-subtitle {
+    font-size: 16px;
+  }
+  
+  .project-info-grid {
+    gap: 24px;
+  }
+  
+  .info-column h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .info-label,
+  .info-value,
+  .info-list-item {
+    font-size: 16px;
+  }
+  
+  .project-section-image img,
+  .project-section-image .image-placeholder {
+    height: 500px;
+  }
+  
+  .double-image-grid img,
+  .double-image-grid .image-placeholder {
+    height: 400px;
+  }
+  
+  .related-projects-title {
+    font-size: 32px;
+  }
+  
+  .related-projects-grid {
+    gap: 32px;
+  }
+  
+  .mini-project-card-image {
+    height: 350px;
+  }
+  
+  .mini-project-card-title {
+    font-size: 18px;
+  }
+  
+  .mini-project-card-description {
+    font-size: 14px;
+  }
+  
+  .project-main-image {
+    margin-top: -40px;
+    margin-bottom: -40px;
+  }
+}
+
+/* ---------- Маленькие планшеты / большие телефоны (до 768px) ---------- */
+@media (max-width: 768px) {
+  .project-hero {
+    padding-top: 100px;
+    padding-bottom: 48px;
+  }
+  
+  .project-title {
+    font-size: 40px;
+  }
+  
+  .project-subtitle {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  
+  .project-info {
+    padding: 48px var(--container-padding);
+  }
+  
+  .project-info-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .info-column h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  
+  .info-label,
+  .info-value,
+  .info-list-item {
+    font-size: 14px;
+  }
+  
+  .project-section {
+    padding: 48px var(--container-padding);
+  }
+  
+  .project-section-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .project-section-description {
+    font-size: 14px;
+  }
+  
+  .project-section-image img,
+  .project-section-image .image-placeholder {
+    height: 400px;
+  }
+  
+  .project-section-double {
+    margin: 48px 0;
+    padding: 0 var(--container-padding);
+  }
+  
+  .double-image-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .double-image-grid img,
+  .double-image-grid .image-placeholder {
+    height: 300px;
+  }
+  
+  .related-projects {
+    padding: 48px var(--container-padding);
+    margin-top: 48px;
+  }
+  
+  .related-projects-header {
+    margin-bottom: 32px;
+  }
+  
+  .related-projects-title {
+    font-size: 28px;
+  }
+  
+  .related-projects-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .related-card-label {
+    height: 40px;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .related-label-text {
+    font-size: 14px;
+  }
+  
+  .related-dot {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .mini-project-card-image {
+    height: 300px;
+  }
+  
+  .mini-project-card-info {
+    padding: 16px 0;
+  }
+  
+  .mini-project-card-title {
+    font-size: 16px;
+  }
+  
+  .mini-project-card-description {
+    font-size: 13px;
+  }
+  
+  .project-main-image {
+    margin-top: -32px;
+    margin-bottom: -32px;
+  }
+  
+  .project-main-image .image-placeholder {
+    height: 400px;
+  }
+}
+
+/* ---------- Телефоны (до 480px) ---------- */
+@media (max-width: 480px) {
+  .project-hero {
+    padding-top: 80px;
+    padding-bottom: 32px;
+  }
+  
+  .project-title {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  
+  .project-subtitle {
+    font-size: 13px;
+  }
+  
+  .project-info {
+    padding: 32px var(--container-padding);
+  }
+  
+  .project-info-grid {
+    gap: 24px;
+  }
+  
+  .info-column h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  
+  .info-label,
+  .info-value,
+  .info-list-item {
+    font-size: 13px;
+  }
+  
+  .project-section {
+    padding: 32px var(--container-padding);
+  }
+  
+  .project-section-content {
+    gap: 24px;
+  }
+  
+  .project-section-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  
+  .project-section-description {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  
+  .project-section-image img,
+  .project-section-image .image-placeholder {
+    height: 280px;
+  }
+  
+  .project-section-double {
+    margin: 32px 0;
+  }
+  
+  .double-image-grid img,
+  .double-image-grid .image-placeholder {
+    height: 220px;
+  }
+  
+  .related-projects {
+    padding: 32px var(--container-padding);
+    margin-top: 32px;
+  }
+  
+  .related-projects-header {
+    margin-bottom: 24px;
+  }
+  
+  .related-projects-title {
+    font-size: 24px;
+  }
+  
+  .related-projects-grid {
+    gap: 32px;
+  }
+  
+  .related-card-label {
+    height: 36px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  
+  .related-label-text {
+    font-size: 13px;
+  }
+  
+  .mini-project-card-image {
+    height: 240px;
+  }
+  
+  .mini-project-card-info {
+    padding: 12px 0;
+  }
+  
+  .mini-project-card-title {
+    font-size: 15px;
+  }
+  
+  .mini-project-card-description {
+    font-size: 12px;
+  }
+  
+  .project-main-image {
+    margin-top: -24px;
+    margin-bottom: -24px;
+  }
+  
+  .project-main-image .image-placeholder {
+    height: 280px;
+  }
+}
